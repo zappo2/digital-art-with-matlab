@@ -5,10 +5,10 @@ function flower_tiles(export)
     end
 
     fig = gcf;
-    fig.Position(3:4) = [ 1500 300 ];
+    fig.Position(3:4) = [ 1000 600 ];
     fig.Color = 'w';
     
-    tiledlayout('horizontal','TileSpacing','none','Padding','none');
+    tiledlayout('TileSpacing','none','Padding','none');
 
     nexttile;
     redrose
@@ -30,7 +30,7 @@ function flower_tiles(export)
     daffodil
     axis off
     title('Daffodil');
-    axis([-1 1 -1 1 -2.7 .6],'off');
+    axis([-1 1 -1 1 -3.5 .6],'off');
     configaxis
 
     nexttile
@@ -43,6 +43,12 @@ function flower_tiles(export)
     waterlily
     title('Water Lily');
     axis([-.7 .7 -.7 .7 0 .8],'off')
+    configaxis
+
+    nexttile
+    poinsettia
+    title('Poinsettia');
+    axis([-2.5 2.5 -2.5 2.5 -1 .3],'off')
     configaxis
 
     if export
