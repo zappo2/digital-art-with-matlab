@@ -11,6 +11,7 @@ See the README in each directory for how to use each of the examples.
 - flowers - Draw some flowers
 - giftwrap - Draw a bow for your gift
 - may4th - Draw may 4th themed images
+- ornaments - Draw holiday ornaments
 - parallax - Draw two images hidden behind eachother in 3d
 - pinecone - Draw a pinecone
 - pipie - Draw a pie with a pi on it
@@ -38,6 +39,8 @@ Sample objects and holiday doodles:
 ![Example Snake toy](./snake/animatedsnake.gif)
 ![Example Ring with Pun](./ring/pun-ring.jpg)
 ![Example Gift Bow](./giftwrap/giftbow.png)
+![Animation Open the Gift](./giftwrap/open_the_gift.png)
+![Example Ornament](./ornaments/dropornament.png)
 
 Fun Illusions:
 ![Default Images in Parallax](./parallax/parallax_demo.gif)
