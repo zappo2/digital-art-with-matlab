@@ -10,8 +10,8 @@ Nleaf = 18; % number of leaves and bracts
 Nbract = Nleaf-5; % number of bracts
 
 % Control pts for bract perimeter
-Xc = [0 0.2 0.5 1.0 1.7 2.70 3.1];
-Yc = [0 0.5 0.8 .95 0.8 0.09 0.02];
+Xc = [0 0.2 0.5 1.0 1.7 2.50 3.1];
+Yc = [0 0.6 0.9 1.06 0.9 0.25 0];
 xx = linspace(0,Xc(end),N);
 yy = spline(Xc,Yc,xx); % Spline 1/2 a leaf
 
@@ -22,7 +22,7 @@ Zd = abs(linspace(-1,1,M)').^0.5.*(yy*Zscale) + linspace(0,H,N);
 % Fibonacci Spiral Points for Bract and Leaves
 n = 1:Nleaf;
 r = (n/Nleaf).^.3;
-theta = n * pi*(1+sqrt(5));
+theta = n * pi*(1+sqrt(5)); % Golden Angle
 
 % Create each bract/leaf in the spiral
 newplot
@@ -33,6 +33,9 @@ for k=1:Nleaf
                                           'zrotate',theta(k)));
     Cd = Zd/max(Zd(:)) + (k<=Nbract);
     surface(tx, xx+.1,Yd,Zd,Cd);
+    if k<=Nbract % outline the bracts
+        line(tx,[xx,nan,xx]+.1,[yy,nan,-yy],[Zd(end,:),nan,Zd(1,:)],'Color',bractclr*.6)
+    end
 end
 % Add the little Cyathia (flowers) in the middle
 hold on
@@ -45,10 +48,12 @@ hold off
 shading interp
 lighting gouraud
 material([.6 .9 .3 2 .5])
+% Two concatenated colormaps, aligned with caxis
 colormap(gca,interp1([1 100 101 200],...
-                     [leafclr*.4;leafclr; bractclr*.4; bractclr],...
+                     [leafclr*.4;leafclr; bractclr*.3; bractclr],...
                      1:200))
 caxis([0 2])
 view([-22 50])
 axis equal tight off
 camlight
+
